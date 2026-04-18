@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Impact Dashboard</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="dark">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Climate Impact Analytics</h1>
+                <p>Interactive overview of environmental parameters over time</p>
+            </div>
+            <div class="theme-toggle">
+                <button id="theme-btn" class="btn-icon">
+                    <svg id="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="active"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <h3 class="kpi-label">Avg Temperature</h3>
+                <div class="kpi-value" id="kpi-temp">--°C</div>
+            </div>
+            <div class="kpi-card">
+                <h3 class="kpi-label">Max AQI (Hazardous)</h3>
+                <div class="kpi-value warning" id="kpi-aqi">--</div>
+            </div>
+            <div class="kpi-card">
+                <h3 class="kpi-label">Total Rainfall</h3>
+                <div class="kpi-value" id="kpi-rain">-- mm</div>
+            </div>
+            <div class="kpi-card">
+                <h3 class="kpi-label">Avg CO₂ Levels</h3>
+                <div class="kpi-value" id="kpi-co2">-- ppm</div>
+            </div>
+        </section>
+
+        <!-- Main Chart Grid -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h2>Temperature Trend</h2>
+                <div class="chart-wrapper">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2>Air Quality Index (AQI)</h2>
+                <div class="chart-wrapper">
+                    <canvas id="aqiChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2>Daily Rainfall</h2>
+                <div class="chart-wrapper">
+                    <canvas id="rainChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2>Carbon Dioxide (CO₂) Trend</h2>
+                <div class="chart-wrapper">
+                    <canvas id="co2Chart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Logic -->
+    <script src="./script.js"></script>
+</body>
+</html>
